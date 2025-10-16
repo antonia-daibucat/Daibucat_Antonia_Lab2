@@ -18,17 +18,29 @@ namespace Daibucat_Antonia_Lab2.Pages.Books
         {
             _context = context;
         }
+       
 
         public Book Book { get; set; } = default!;
 
         public async Task<IActionResult> OnGetAsync(int? id)
         {
+            
             if (id == null)
             {
                 return NotFound();
             }
 
-            var book = await _context.Book.FirstOrDefaultAsync(m => m.ID == id);
+
+            var book = await _context.Book           //adaugat de mine
+                       .Include(b => b.Publisher)
+                       .Include(b => b.Author)
+                       .Include(b => b.BookCategories)
+                       .ThenInclude(b => b.Category)
+                       .AsNoTracking()
+                       .OrderBy(b => b.Title)
+                       .FirstOrDefaultAsync(m => m.ID == id);       //pana aici 
+
+
             if (book == null)
             {
                 return NotFound();

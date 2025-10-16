@@ -20,6 +20,7 @@ namespace Daibucat_Antonia_Lab2.Models
         public Publisher? Publisher { get; set; }
         public int? AuthorID { get; set; }
         public Author? Author { get; set; }
+        public ICollection<BookCategory>? BookCategories { get; set; }
 
     }
 }
