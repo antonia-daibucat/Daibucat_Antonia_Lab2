@@ -1,4 +1,6 @@
-﻿namespace Daibucat_Antonia_Lab2.Models
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Daibucat_Antonia_Lab2.Models
 {
     public class Author
     {
@@ -9,6 +11,7 @@
 
         public ICollection<Book>? Books { get; set; }
 
+        [Display(Name = "Full Name")]
         public string FullName
         {
             get { return FirstName + " " + LastName; }
