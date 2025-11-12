@@ -28,7 +28,8 @@
                 selectedRow = "table-success";
             }
             <tr class="@selectedRow">
-                <td>@item.CategoryName</td>
+                <td>@item.CategoryName
+            </td>
             <td>
                 <a asp-page="./Index" asp-route-id="@item.ID">Select</a> |
                 <a asp-page="./Edit" asp-route-id="@item.ID">Edit</a> |
